@@ -2,7 +2,7 @@
 
 A Tampermonkey userscript that adds a **Copy citation** button to Philippine Supreme Court decisions. One click gives you a footnote-ready citation:
 
-> Ruben Serrano v. National Labor Relations Commission et al., G.R. No. 117040, January 27 2000. [Per J. Mendoza, En Banc]
+> Ruben Serrano v. National Labor Relations Commission et al., G.R. No. 117040, January 27, 2000 [Per J. Mendoza, En Banc]
 
 ## Supported sites
 
@@ -13,8 +13,10 @@ A Tampermonkey userscript that adds a **Copy citation** button to Philippine Sup
 ## Citation format
 
 ```
-Party v. Party, G.R. No. XXX, Month day year. [Per J. Ponente, Division]
+Party v. Party, G.R. No. XXX, Month Day, Year [Per J. Ponente, Division]
 ```
+
+The format follows the style the Supreme Court uses in its own decisions.
 
 The button reads the decision's caption, docket number, date, division and ponente, then builds the citation as follows.
 
@@ -59,10 +61,10 @@ Near the top of the script:
 ```js
 surnamesOnly: false,   // true: "Somo v. People of the Philippines"
 etAl: ' et al.',       // text added when a side has several parties
-layout: (c) => `${c.parties}, ${c.docket}, ${c.date}. [${c.per}, ${c.division}]`,
+layout: (c) => `${c.parties}, ${c.docket}, ${c.date} [${c.per}, ${c.division}]`,
 ```
 
-Change `layout` to rearrange the citation, for example to add a comma before the year.
+Change `layout` to rearrange the citation, for example to add a period before the bracket.
 
 ## Limitations
 

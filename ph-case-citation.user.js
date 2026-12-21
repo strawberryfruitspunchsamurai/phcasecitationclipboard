@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         PH Case Citation Copier
 // @namespace    gerard.case-citation
-// @version      1.2.0
-// @description  Adds a "Copy citation" button to Supreme Court decisions: Party v. Party, G.R. No. XXX, Month day year. [Per J. Ponente, Division]
+// @version      1.3.0
+// @description  Adds a "Copy citation" button to Supreme Court decisions: Party v. Party, G.R. No. XXX, Month Day, Year [Per J. Ponente, Division]
 // @match        *://lawphil.net/judjuris/*
 // @match        *://www.lawphil.net/judjuris/*
 // @match        *://elibrary.judiciary.gov.ph/thebookshelf/showdocs*
@@ -24,7 +24,8 @@
     // Added after the first-named party when that side has more than one party
     etAl: ' et al.',
     // Final layout of the citation
-    layout: (c) => `${c.parties}, ${c.docket}, ${c.date}. [${c.per}, ${c.division}]`,
+    // Supreme Court style: Party v. Party, G.R. No. 12345, January 27, 2000 [Per J. Mendoza, En Banc]
+    layout: (c) => `${c.parties}, ${c.docket}, ${c.date} [${c.per}, ${c.division}]`,
   };
 
   /* ---------- Patterns ---------- */
@@ -319,7 +320,7 @@
   }
   const parseDate = (s) => {
     const m = s.match(DATE);
-    return m && `${m[1].charAt(0).toUpperCase()}${m[1].slice(1).toLowerCase()} ${+m[2]} ${m[3]}`;
+    return m && `${m[1].charAt(0).toUpperCase()}${m[1].slice(1).toLowerCase()} ${+m[2]}, ${m[3]}`;
   };
 
   function extract(doc, url) {
